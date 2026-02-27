@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALOON BOOKING WEBSITE</title>
+    <link rel="stylesheet" href="css/saloon.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Ancizar+Serif:ital,wght@0,300..900;1,300..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Dokdo&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Inika:wght@400;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italiana&family=Itim&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Momo+Signature&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poetsen+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header class="header">
+        <a href="index.html" class="nav-logo">
+            <img src="images/Salon Appointment booking/logo.JPG" alt="">
+            <h1>Luxe Salon</h1>
+        </a>
+
+        </div>
+        <div class="navmenu">
+            <ul class="nav">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="membership.html" class="nav-link">Membership</a></li>
+
+            </ul>
+        </div>
+        <div class="nav-img">
+            <a href="profile.html"><img src="images/navimg.JPG" alt="nav-img"></a>
+        </div>
+    </header>
+    <br>
+
+    <section class="checkout-bg">
+        <h1>Checkout</h1>
+        <h2>Membership Plan</h2>
+        <h3>Gold Membership</h3>
+        <div class="check-container">
+            <p>Enjoy exclusive benefits and discounts on all services.</p>
+            <img src="images/gold.JPG" alt="gold">
+        </div>
+        <br>
+        <div class="payment-method">
+            <h2>Payment Method</h2>
+            <p class="Debit">Credit / Debit Card</p>
+        </div>
+        <br>
+        <div class="card-box">
+            <p>Credit / Debit Card</p>
+
+            <input type="text" id="cardNumber" placeholder="Card Number">
+            <input type="text" id="cardName" placeholder="Cardholder Name">
+
+            <div class="row">
+                <input type="text" id="expiry" placeholder="Expiry Date">
+                <input type="text" id="cvv" placeholder="CVV">
+            </div>
+        </div>
+        <p class="Debit">UPI Payment</p>
+
+        <br>
+        <!-- Open Popup Button -->
+        <button id="openBtns">Pay & Activate Membership</button>
+
+        <!-- Popup -->
+        <div class="popuppay" id="popuppay">
+            <div class="popuppay-content">
+                <h1>Membership Activated</h1>
+                <p>Your Membership is now active and ready to use. Enjoy the Benifits!</p>
+                <div class="success-container">
+
+                    <div class="success-item" style="display: flex; gap: 30px; margin-left: 30px;">
+                        <div class="success-info">
+                            <hr style="width: 100px;">
+                            <div class="success-info">
+                                <h4 style="color: #E8306E;">Booking ID</h4>
+                                <p>#123456</p>
+                            </div>
+                        </div>
+
+                        <div class="success-info">
+                            <hr style="width: 500px;">
+                            <div class="success-info" style="text-align: start;">
+                                <h4 style="color: #E8306E;">Service</h4>
+                                <p>Haircut & Style</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Navigate Home Button -->
+                <button onclick="goHome()">Go to Home</button>
+            </div>
+        </div>
+
+
+    </section>
+
+    <script src="script/saloon.js"></script>
+    <script>
+        // Card Number
+        document.getElementById("cardNumber").addEventListener("focus", function () {
+            if (!this.value) {
+                this.value = "1234 5678 9876 5432";
+            }
+        });
+
+        // Cardholder Name
+        document.getElementById("cardName").addEventListener("focus", function () {
+            if (!this.value) {
+                this.value = "John Doe";
+            }
+        });
+
+        // Expiry Date
+        document.getElementById("expiry").addEventListener("focus", function () {
+            if (!this.value) {
+                this.value = "12/27";
+            }
+        });
+
+        // CVV
+        document.getElementById("cvv").addEventListener("focus", function () {
+            if (!this.value) {
+                this.value = "1234";
+            }
+        });
+
+
+        ///popup
+
+        const popuppay = document.getElementById("popuppay");
+        const openBtns = document.getElementById("openBtns");
+
+        // Show popup
+        openBtns.addEventListener("click", function () {
+            popuppay.style.display = "flex";
+        });
+
+        // Navigate to Home Page
+        function goHome() {
+            window.location.href = "index.html";
+            // Change "index.html" to your home page file name
+        }
+    </script>
+</body>
+
+</html>
